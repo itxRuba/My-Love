@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Shehzada ❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background Music -->
+<audio I="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Slide 1 – Welcome -->
+<div class="slide active">
+  <div class="card">
+    <h1>Hello meri jaan ❤️</h1>
+    <p>Meri zindagi 🥰 ek choti si yaad ap ke liye ✨</p>
+    
+    <div class="photos">
+      <img src="pic3.jpg" class="from-left">
+    </div>
+
+    <!-- Urdu Poetry -->
+    <p class="poetry" style="margin-top:15px;">
+      تو میرا وجود ہے، کوئی عکس تھوڑی ہے <br>
+     🌸 تو میری کل کائنات ہے، ایک شخص تھوڑی ہے 
+    </p>
+  </div>
+</div>
+
+
+<!-- Slide 2 -->
+<div class="slide">
+  <div class="card">
+    <p>Ak saal se zyada time guzar gaya hamara sath 💞</p>
+    <p class="poetry">
+      مجھے تم سے وہ حقیقی عشق ہے میری جان<br>
+      جو حد میں رہ کر بے حد کیا جاتا ہے 🫶✨
+    </p>
+    <div class="photos">
+      <img src="pic12.jpg" class="from-left">
+      <img src="pic10.jpg" class="from-right">
+    </div>
+  </div>
+</div>
+
+<!-- Slide 3 – Precious Memories -->
+<div class="slide">
+  <div class="card">
+    <p>Ye time meri zindagi ka sab se khubsurat time raha 💖</p>
+    <p>Ap ne mujhe izzat, pyar aur sukoon diya jo main kabhi nahi bhool sakti 🌸</p>
+
+    <div class="photos">
+      <video src="vid4.mp4" muted autoplay playsinline class="from-left"></video>
+      <video src="vid5.mp4" muted autoplay playsinline class="from-right"></video>
+      <video src="vid2.mp4" muted autoplay playsinline class="from-left"></video>
+    </div>
+  </div>
+</div>
+
+
+<!-- Slide 4 -->
+<div class="slide">
+  <div class="card">
+    <p>Ap ne hamesha mera khayal rakha 🤍</p>
+    <p>Main khud ko bohat lucky samajhti hoon ke ap meri life mein ho 🦋</p>
+    <div class="photos">
+      <img src="pic2.jpg" class="from-left">
+      <img src="pic4.jpg" class="from-right">
+    </div>
+  </div>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+  <div class="card">
+    <p>Meri jaan, meri zindagi… bohat mohabbat hai mujhe ap se 💞</p>
+    <p>Shony, I’m nothing without you ❤️</p>
+    <div class="photos">
+      <img src="pic8.jpg.jpg" class="from-left">
+      <img src="pic7.jpg.jpg" class="from-right">
+    </div>
+  </div>
+</div>
+
+<!-- Slide 6 – Romantic moments -->
+<div class="slide">
+  <div class="card">
+    <p>Har pal ap ke sath yaadgar hai 🌙</p>
+    <p>Meri zindagi ap ke bina adhoori hai 🫶</p>
+
+    <!-- Top row: 2 images side by side -->
+    <div class="photos" style="justify-content:center; gap:10px; margin-bottom:15px;">
+      <img 
+        src="pic13.jpg"
+        alt="memory1"
+        class="from-left"
+        style="width:45%; height:140px; border-radius:12px; object-fit:cover;">
+      <img 
+        src="pic14.jpg"
+        alt="memory2"
+        class="from-right"
+        style="width:45%; height:140px; border-radius:12px; object-fit:cover;">
+    </div>
+
+    <!-- Bottom row: 1 video centered -->
+    <div class="photos" style="justify-content:center;">
+      <video 
+        src="vid1.mp4" 
+        muted 
+        autoplay 
+        playsinline
+        class="from-left"
+        style="width:60%; height:160px; border-radius:12px; object-fit:cover;">
+      </video>
+    </div>
+
+    <!-- Urdu Poetry -->
+    <p class="poetry" style="margin-top:15px;">
+      میسر ہزار چاہتیں ہیں مگر<br>
+      ہائے وہ شخص میری جان ہے 🫶✨
+    </p>
+  </div>
+</div>
+
+
+<!-- Slide 7 -->
+<div class="slide">
+  <div class="card">
+    <p>Agar kabhi meri koi baat buri lagi ho, to dil se sorry 🤍</p>
+    <p>I love you meri jaan 💖✨</p>
+    <div class="photos">
+      <img src="pic1.jpg" class="from-left">
+    </div>
+    <p class="poetry">
+      پھر اُس کے سامنے کچھ بھی نہ دل‌نشین لگا<br>
+      وہ مسکراتے ہوئے اِک قدر حسین لگا 🌸
+    </p>
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-arrow left" onclick="prevSlide()">&#10094;</div>
+<div class="nav-arrow right" onclick="nextSlide()">&#10095;</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index){
+  slides.forEach((s,i)=>{
+    s.classList.remove("active");
+    if(i===index) s.classList.add("active");
+  });
+  current = index;
+}
+
+function nextSlide(){
+  showSlide((current + 1) % slides.length);
+}
+
+function prevSlide(){
+  showSlide((current - 1 + slides.length) % slides.length);
+}
+
+/* Auto slide every 20 seconds */
+setInterval(nextSlide,20000);
+
+/* Music start from 28 sec */
+const music = document.getElementById("bg-music");
+music.addEventListener("loadedmetadata",()=>{
+  music.currentTime=28;
+  music.play().catch(()=>document.body.addEventListener("click",()=>music.play(),{once:true}));
+});
+
+/* Floating hearts */
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.style.left=Math.random()*window.innerWidth+"px";
+  heart.style.fontSize=(18+Math.random()*16)+"px";
+  heart.innerHTML="💖";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
